@@ -220,6 +220,13 @@ export function ChatPage() {
                 : message,
             ),
           );
+        } else if (event.event === "repair") {
+          patchMessage(assistantId, {
+            content: String(event.data.answer ?? ""),
+            citations: event.data.citations as CitationReport,
+            mode: String(event.data.mode ?? ""),
+          });
+          setAnnouncement("已修订无支持断言并重新核验");
         } else if (event.event === "done") {
           finished = true;
           patchMessage(assistantId, {
