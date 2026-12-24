@@ -132,7 +132,7 @@ export interface QueryConstraint {
   matched_text: string;
   char_start: number;
   char_end: number;
-  source: "question" | "explicit";
+  source: "question" | "explicit" | "phenopacket";
 }
 
 export interface SourcePayload {

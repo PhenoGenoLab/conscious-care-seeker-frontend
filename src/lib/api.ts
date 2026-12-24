@@ -50,6 +50,11 @@ export const api = {
   search: (payload: {
     question: string;
     conditions: ConditionPayload;
+    id?: string;
+    subject?: Record<string, unknown>;
+    diseases?: Array<Record<string, unknown>>;
+    phenotypicFeatures?: Array<Record<string, unknown>>;
+    metaData?: Record<string, unknown>;
     k?: number;
     include_inapplicable?: boolean;
   }) =>

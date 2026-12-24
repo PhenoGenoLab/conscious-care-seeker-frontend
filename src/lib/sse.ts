@@ -9,6 +9,11 @@ export interface StreamEvent {
 export interface ChatRequest {
   question: string;
   conditions: ConditionPayload;
+  id?: string;
+  subject?: Record<string, unknown>;
+  diseases?: Array<Record<string, unknown>>;
+  phenotypicFeatures?: Array<Record<string, unknown>>;
+  metaData?: Record<string, unknown>;
   history: Array<{ role: "user" | "assistant"; content: string }>;
   k?: number;
 }
